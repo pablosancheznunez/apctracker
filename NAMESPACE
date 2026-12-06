@@ -1,0 +1,10 @@
+# Generated from the roxygen comments: do not edit by hand
+
+export(agreement_coverage)
+export(apc_benchmark)
+export(apc_summary)
+export(convert_currency)
+export(ecb_rates)
+export(institution_apc)
+export(journal_apc)
+export(read_openapc)

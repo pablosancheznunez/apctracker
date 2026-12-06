@@ -1,0 +1,28 @@
+Package: apctracker
+Title: Article Processing Charges and Open Access Publishing Costs
+Version: 0.1.0
+Authors@R:
+    person("Pablo", "Sánchez-Núñez", email = "psancheznunez@outlook.com",
+           role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0001-7845-9506"))
+Description: Gathers and analyses what institutions pay to publish open access.
+    Reads article processing charges (APC) actually paid, and articles
+    published under transformative agreements, from the 'OpenAPC'
+    initiative; looks up the list prices of journals in 'OpenAlex' and
+    the Directory of Open Access Journals ('DOAJ'); estimates the APC
+    exposure of an institution from its articles in 'OpenAlex', including
+    those with a corresponding author from the institution; converts
+    currencies with annual reference rates of the European Central Bank;
+    and summarises spending by year, publisher, journal or open access
+    type, compares prices with what other institutions paid and measures
+    how much spending falls under transformative agreements.
+License: MIT + file LICENSE
+URL: https://github.com/pablosancheznunez/apctracker
+BugReports: https://github.com/pablosancheznunez/apctracker/issues
+Depends: R (>= 4.1.0)
+Imports: jsonlite, stats, utils
+Suggests: testthat (>= 3.1.7)
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-GB
+RoxygenNote: 7.3.1
+Roxygen: list(markdown = TRUE)
