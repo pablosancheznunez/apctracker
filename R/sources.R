@@ -34,7 +34,12 @@ read_openapc <- function(file = NULL, dataset = c("apc", "agreements"), institut
   dataset <- match.arg(dataset)
   src <- if (is.null(file)) {
     txt <- http_get(openapc_urls[[dataset]], timeout = timeout)
-    if (is.null(txt)) stop("OpenAPC could not be reached.", call. = FALSE)
+    if (is.null(txt)) {
+      message("OpenAPC could not be reached; returning no rows.")
+      return(data.frame(institution = character(), period = integer(), euro = numeric(), doi = character(),
+                        is_hybrid = logical(), publisher = character(), journal_full_title = character(),
+                        issn = character(), stringsAsFactors = FALSE))
+    }
     textConnection(txt)
   } else {
     if (!file.exists(file)) stop("`file` does not exist.", call. = FALSE)
@@ -134,7 +139,10 @@ institution_apc <- function(ror, from, to = from, type = "article", api_key = Sy
     u <- paste0("https://api.openalex.org/works?filter=", enc(filter), "&select=", select,
                 "&per_page=200&cursor=", enc(cursor), key_param(api_key), mail_param(mailto))
     j <- http_get_json(u, mailto)
-    if (is.null(j)) stop("OpenAlex could not be reached.", call. = FALSE)
+    if (is.null(j)) {
+      message("OpenAlex could not be reached; returning the works retrieved so far.")
+      break
+    }
     res <- j$results
     if (!length(res)) break
     out[[length(out) + 1L]] <- do.call(rbind, lapply(res, work_row, ror = ror))
@@ -190,7 +198,10 @@ ecb_rates <- function(currencies = c("USD", "GBP", "CHF"), from = 2010, to = as.
   u <- paste0("https://data-api.ecb.europa.eu/service/data/EXR/A.", paste(cur, collapse = "+"),
               ".EUR.SP00.A?format=csvdata&startPeriod=", from, "&endPeriod=", to)
   txt <- if (length(cur)) http_get(u, timeout = timeout) else ""
-  if (is.null(txt)) stop("The ECB data service could not be reached.", call. = FALSE)
+  if (is.null(txt)) {
+    message("The ECB data service could not be reached; only euros are returned.")
+    txt <- ""; cur <- character()
+  }
   r <- if (length(cur)) utils::read.csv(text = txt, stringsAsFactors = FALSE) else data.frame()
   r <- if (nrow(r)) data.frame(currency = r$CURRENCY, year = as.integer(r$TIME_PERIOD),
                                per_eur = as.numeric(r$OBS_VALUE), stringsAsFactors = FALSE) else

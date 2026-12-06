@@ -100,3 +100,14 @@ test_that("OpenAlex works and journals are parsed", {
   expect_equal(j$apc_usd, 2382)
   expect_equal(j$doaj_currency, "USD")
 })
+
+test_that("unreachable services return empty results with a message, not errors", {
+  local_mocked_bindings(http_get = function(u, mailto = NULL, timeout = 60, tries = 3L) NULL,
+                        http_get_json = function(u, mailto = NULL, timeout = 60) NULL)
+  expect_message(x <- read_openapc(), "could not be reached")
+  expect_equal(nrow(x), 0)
+  expect_message(w <- institution_apc("052gg0110", 2024, progress = FALSE), "could not be reached")
+  expect_equal(nrow(w), 0)
+  expect_message(r <- ecb_rates("USD", 2023, 2024), "could not be reached")
+  expect_equal(unique(r$currency), "EUR")
+})
